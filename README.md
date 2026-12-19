@@ -35,13 +35,20 @@ npm run build   # static site in dist/
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds the site and publishes `dist/` to a branch that GitHub Pages
-can serve (Settings → Pages → Deploy from a branch):
+`.github/workflows/deploy.yml` builds the site and deploys it through GitHub Pages' Actions
+deployment (Settings → Pages → Source: **GitHub Actions**), so no branch gets build commits.
+It runs on every push to `master`, once a day (to refresh the visitor globe), and on demand
+from the Actions tab. Pull requests only run the build.
 
-- push to `master` → `gh-pages`
-- push to `redesign-3d` → `gh-pages-redesign`
+## Visitor globe
 
-Pull requests only run the build.
+Visits are counted by [GoatCounter](https://zlb.goatcounter.com) (script in `src/layouts/Base.astro`,
+production only). Before each build, `scripts/fetch-visitors.mjs` reads visitors per country with the
+`GOATCOUNTER_TOKEN` repository secret (an API token with *Read statistics*) and writes
+`src/data/visitors.json`; the committed copy is mock data used in `npm run dev`. Land dots and
+country positions come from `node scripts/build-globe-data.mjs` (Natural Earth, public domain).
+
+The previous al-folio/Jekyll site is kept on the `legacy-al-folio` branch and tag.
 
 ## Hero font
 

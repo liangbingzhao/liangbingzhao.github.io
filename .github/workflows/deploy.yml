@@ -1,31 +1,31 @@
 name: deploy
 
-# Builds the Astro site and publishes dist/ to a branch that GitHub Pages serves:
-#   master / main  → gh-pages
-#   redesign-3d    → gh-pages-redesign (preview of the new design; master stays untouched)
-# Pick the branch under Settings → Pages → "Deploy from a branch".
+# Builds the Astro site and deploys it with GitHub Pages' Actions deployment
+# (Settings → Pages → Source: GitHub Actions), so no branch receives build commits.
+# Runs on every push to master, once a day to refresh the visitor globe, and on demand.
 
 on:
   push:
     branches:
       - master
-      - main
-      - redesign-3d
   pull_request:
     branches:
       - master
-      - main
+  schedule:
+    - cron: '17 3 * * *' # daily, 03:17 UTC
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: deploy-${{ github.ref }}
-  cancel-in-progress: true
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
@@ -49,9 +49,20 @@ jobs:
       - name: Build 🔧
         run: npm run build
 
-      - name: Deploy 🚀
+      - name: Upload site 📤
         if: github.event_name != 'pull_request'
-        uses: JamesIves/github-pages-deploy-action@v4
+        uses: actions/upload-pages-artifact@v5
         with:
-          folder: dist
-          branch: ${{ github.ref_name == 'redesign-3d' && 'gh-pages-redesign' || 'gh-pages' }}
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy 🚀
+        id: deployment
+        uses: actions/deploy-pages@v5
