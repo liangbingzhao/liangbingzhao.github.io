@@ -13,6 +13,8 @@ export const site = {
   url: 'https://liangbingzhao.github.io',
   email: 'zhaolbben@gmail.com',
   cvPdf: '/assets/pdf/visioncair_cv.pdf',
+  // GoatCounter endpoint for visit counting (production builds only).
+  goatcounter: 'https://zlb.goatcounter.com/count',
   contactNote: 'feel free to contact me!',
   socials: {
     github: 'liangbingzhao',

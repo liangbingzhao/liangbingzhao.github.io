@@ -6,6 +6,8 @@ import PaperCard from '../components/PaperCard.astro';
 import NewsList from '../components/NewsList.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import Icon from '../components/Icon.astro';
+import VisitorGlobe from '../components/VisitorGlobe.astro';
+import visitors from '../data/visitors.json';
 import * as about from '../data/about.md';
 import { selectedPapers } from '../lib/papers';
 import { asset } from '../lib/assets';
@@ -22,6 +24,8 @@ interface AboutFrontmatter {
 }
 
 const fm = about.frontmatter as AboutFrontmatter;
+// The visitor globe shows mock data in dev only; production waits for real numbers.
+const showGlobe = import.meta.env.DEV || !visitors.mock;
 const photo = asset(fm.photo);
 const tagline = fm.interests.map((i) => i.title).join(' · ');
 
@@ -128,8 +132,10 @@ const dots = Array.from({ length: 25 }, (_, i) => {
     </div>
   </section>
 
+  {showGlobe && <VisitorGlobe index="04" />}
+
   <section class="contact container" id="contact" aria-labelledby="contact-title">
-    <span class="eyebrow" data-reveal>04 · contact</span>
+    <span class="eyebrow" data-reveal>{showGlobe ? '05' : '04'} · contact</span>
     <h2 class="contact__title" id="contact-title" data-reveal>Get in <span>touch.</span></h2>
     <p class="contact__note" data-reveal>{site.contactNote}</p>
     <div data-reveal>

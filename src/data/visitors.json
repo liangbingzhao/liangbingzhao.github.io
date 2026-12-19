@@ -1,0 +1,127 @@
+{
+  "mock": true,
+  "updated": "2026-12-19",
+  "total": 3665,
+  "countries": [
+    {
+      "code": "CN",
+      "count": 1240
+    },
+    {
+      "code": "SA",
+      "count": 610
+    },
+    {
+      "code": "US",
+      "count": 580
+    },
+    {
+      "code": "HK",
+      "count": 210
+    },
+    {
+      "code": "SG",
+      "count": 120
+    },
+    {
+      "code": "GB",
+      "count": 115
+    },
+    {
+      "code": "DE",
+      "count": 98
+    },
+    {
+      "code": "KR",
+      "count": 92
+    },
+    {
+      "code": "JP",
+      "count": 85
+    },
+    {
+      "code": "CA",
+      "count": 74
+    },
+    {
+      "code": "IN",
+      "count": 66
+    },
+    {
+      "code": "FR",
+      "count": 58
+    },
+    {
+      "code": "AU",
+      "count": 47
+    },
+    {
+      "code": "AE",
+      "count": 40
+    },
+    {
+      "code": "NL",
+      "count": 33
+    },
+    {
+      "code": "CH",
+      "count": 28
+    },
+    {
+      "code": "IT",
+      "count": 25
+    },
+    {
+      "code": "ES",
+      "count": 22
+    },
+    {
+      "code": "BR",
+      "count": 18
+    },
+    {
+      "code": "EG",
+      "count": 16
+    },
+    {
+      "code": "TR",
+      "count": 14
+    },
+    {
+      "code": "SE",
+      "count": 12
+    },
+    {
+      "code": "RU",
+      "count": 12
+    },
+    {
+      "code": "IL",
+      "count": 10
+    },
+    {
+      "code": "MY",
+      "count": 9
+    },
+    {
+      "code": "VN",
+      "count": 8
+    },
+    {
+      "code": "ID",
+      "count": 7
+    },
+    {
+      "code": "ZA",
+      "count": 6
+    },
+    {
+      "code": "MX",
+      "count": 6
+    },
+    {
+      "code": "NG",
+      "count": 4
+    }
+  ]
+}

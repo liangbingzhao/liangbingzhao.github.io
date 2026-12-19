@@ -63,6 +63,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
       })();
     </script>
     {
+      import.meta.env.PROD && site.goatcounter && (
+        <script is:inline async data-goatcounter={site.goatcounter} src="https://gc.zgo.at/count.js" />
+      )
+    }
+    {
       import.meta.env.DEV && (
         <script is:inline define:vars={{ names: Object.keys(PALETTES) }}>
           try {

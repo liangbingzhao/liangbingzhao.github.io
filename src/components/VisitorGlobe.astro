@@ -1,0 +1,68 @@
+---
+import visitors from '../data/visitors.json';
+
+interface Props {
+  index: string;
+}
+
+const { index } = Astro.props;
+const regionName = new Intl.DisplayNames(['en'], { type: 'region' });
+// Shorter labels than Intl's "Hong Kong SAR China" etc.
+const SHORT: Record<string, string> = { HK: 'Hong Kong', MO: 'Macao', US: 'United States', GB: 'United Kingdom' };
+const countries = [...visitors.countries]
+  .sort((a, b) => b.count - a.count)
+  .map((c) => ({ ...c, name: SHORT[c.code] ?? regionName.of(c.code) ?? c.code }));
+const total = visitors.total ?? countries.reduce((s, c) => s + c.count, 0);
+const top = countries.slice(0, 5);
+const max = top[0]?.count ?? 1;
+const fmt = new Intl.NumberFormat('en-US');
+const updated = new Date(`${visitors.updated}T00:00:00Z`).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<section class="section container" id="visitors" aria-labelledby="visitors-title">
+  <div class="section-head" data-reveal>
+    <span class="eyebrow">{index}</span>
+    <h2 class="section-title" id="visitors-title">Visitors around the world</h2>
+  </div>
+  <div class="visitors">
+    <div class="visitors__stage" data-reveal>
+      <canvas
+        data-globe
+        data-points={JSON.stringify(countries)}
+        role="img"
+        aria-label={`Globe marking the ${countries.length} countries and regions visitors came from`}
+      ></canvas>
+      <div class="visitors__tip" data-globe-tip hidden></div>
+    </div>
+    <div class="visitors__stats" data-reveal style="--d:.08s">
+      <p class="visitors__total"><span>{fmt.format(total)}</span> visits</p>
+      <p class="visitors__sub">
+        from {countries.length} countries and regions
+        {visitors.mock && <span class="visitors__demo">demo data</span>}
+      </p>
+      <ol class="visitors__top">
+        {
+          top.map((c) => (
+            <li>
+              <span class="visitors__name">{c.name}</span>
+              <span class="visitors__bar">
+                <i style={`width:${((c.count / max) * 100).toFixed(1)}%`} />
+              </span>
+              <span class="visitors__count">{fmt.format(c.count)}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="visitors__note">Updated {updated} · drag the globe to spin it</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/globe/globe';
+</script>
