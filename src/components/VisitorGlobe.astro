@@ -40,7 +40,7 @@ const updated = new Date(`${visitors.updated}T00:00:00Z`).toLocaleDateString('en
       <div class="visitors__tip" data-globe-tip hidden></div>
     </div>
     <div class="visitors__stats" data-reveal style="--d:.08s">
-      <p class="visitors__total"><span>{fmt.format(total)}</span> visits</p>
+      <p class="visitors__total"><span>{fmt.format(total)}</span> visitors</p>
       <p class="visitors__sub">
         from {countries.length} countries and regions
         {visitors.mock && <span class="visitors__demo">demo data</span>}

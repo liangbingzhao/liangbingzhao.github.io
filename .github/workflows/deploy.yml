@@ -37,10 +37,17 @@ jobs:
           node-version: 24
           cache: npm
 
-      - name: Install and Build 🔧
-        run: |
-          npm ci
-          npm run build
+      - name: Install 📦
+        run: npm ci
+
+      - name: Fetch visitor stats 🌍
+        if: github.event_name != 'pull_request'
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: node scripts/fetch-visitors.mjs
+
+      - name: Build 🔧
+        run: npm run build
 
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'

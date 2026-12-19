@@ -25,7 +25,7 @@ interface AboutFrontmatter {
 
 const fm = about.frontmatter as AboutFrontmatter;
 // The visitor globe shows mock data in dev only; production waits for real numbers.
-const showGlobe = import.meta.env.DEV || !visitors.mock;
+const showGlobe = import.meta.env.DEV || (!visitors.mock && visitors.total > 0);
 const photo = asset(fm.photo);
 const tagline = fm.interests.map((i) => i.title).join(' · ');
 
