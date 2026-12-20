@@ -16,7 +16,8 @@ const total = visitors.total ?? countries.reduce((s, c) => s + c.count, 0);
 const top = countries.slice(0, 5);
 const max = top[0]?.count ?? 1;
 const fmt = new Intl.NumberFormat('en-US');
-const updated = new Date(`${visitors.updated}T00:00:00Z`).toLocaleDateString('en-US', {
+// Counts are cumulative from `since` (GoatCounter "visitors" = visits; a session lasts 8 hours).
+const since = new Date(`${visitors.since}T00:00:00Z`).toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'short',
   day: 'numeric',
@@ -40,9 +41,9 @@ const updated = new Date(`${visitors.updated}T00:00:00Z`).toLocaleDateString('en
       <div class="visitors__tip" data-globe-tip hidden></div>
     </div>
     <div class="visitors__stats" data-reveal style="--d:.08s">
-      <p class="visitors__total"><span>{fmt.format(total)}</span> visitors</p>
+      <p class="visitors__total"><span>{fmt.format(total)}</span> {total === 1 ? 'visit' : 'visits'}</p>
       <p class="visitors__sub">
-        from {countries.length} countries and regions
+        from {countries.length} {countries.length === 1 ? 'country or region' : 'countries and regions'} since {since}
         {visitors.mock && <span class="visitors__demo">demo data</span>}
       </p>
       <ol class="visitors__top">
@@ -58,7 +59,7 @@ const updated = new Date(`${visitors.updated}T00:00:00Z`).toLocaleDateString('en
           ))
         }
       </ol>
-      <p class="visitors__note">Updated {updated} · drag the globe to spin it</p>
+      <p class="visitors__note">Updated daily · drag the globe to spin it</p>
     </div>
   </div>
 </section>

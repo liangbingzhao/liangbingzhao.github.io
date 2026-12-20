@@ -11,7 +11,7 @@ import { writeFileSync } from 'node:fs';
 const token = process.env.GOATCOUNTER_TOKEN;
 const site = process.env.GOATCOUNTER_SITE ?? 'https://zlb.goatcounter.com';
 const file = new URL('../src/data/visitors.json', import.meta.url);
-const START = '2026-12-01T00:00:00Z'; // counting started with the redesigned site
+const START = '2026-12-19T00:00:00Z'; // GoatCounter counting started with the redesigned site
 
 async function get(path, params) {
   const url = new URL(path, site);
@@ -45,6 +45,7 @@ async function main() {
 
   const data = {
     mock: false,
+    since: START.slice(0, 10),
     updated: new Date().toISOString().slice(0, 10),
     total,
     countries,
