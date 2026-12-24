@@ -45,7 +45,8 @@ from the Actions tab. Pull requests only run the build.
 Visits are counted by [GoatCounter](https://zlb.goatcounter.com) (script in `src/layouts/Base.astro`,
 production only). Before each build, `scripts/fetch-visitors.mjs` reads visitors per country with the
 `GOATCOUNTER_TOKEN` repository secret (an API token with *Read statistics*) and writes
-`src/data/visitors.json`; the committed copy is mock data used in `npm run dev`. Land dots and
+`src/data/visitors.json`; the committed copy is mock data used in `npm run dev`. If GoatCounter can't be read,
+the numbers from the last good deploy are reused from `/visitors.json` on the live site. Land dots and
 country positions come from `node scripts/build-globe-data.mjs` (Natural Earth, public domain).
 
 The previous al-folio/Jekyll site is kept on the `legacy-al-folio` branch and tag.
